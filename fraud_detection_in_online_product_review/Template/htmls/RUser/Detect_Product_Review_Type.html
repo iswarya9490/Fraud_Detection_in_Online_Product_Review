@@ -1,104 +1,116 @@
 {% extends 'RUser/design.html' %}
+{% load static %}
 {% block userblock %}
 
+<style>
 
-<link rel="icon" href="{% static 'Login.jpg' %}" type="image/x-icon" />
-
-	<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
-
-
-
-		<style>
-			body {background-color:#000000;}
-			.container-fluid {padding:50px;}
-			.container{background-color:white;padding:50px;   }
-			#title{font-family: 'Fredoka One', cursive;
+.page-title{
+    text-align:center;
+    font-weight:600;
+    margin-bottom:30px;
 }
-			.text-uppercase{
-			font-family: 'Righteous', cursive;
 
-			}
-			.tweettext{
-
-    border: 2px solid yellowgreen;
-    width: 904px;
-    height: 202px;
-    overflow: scroll;
-    background-color:;
+.review-box{
+    width:100%;
+    height:150px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    padding:10px;
 }
-		.style1 {
-	color: #FF0000;
-	font-weight: bold;
+
+.predict-btn{
+    margin-top:15px;
+    border-radius:25px;
+    padding:10px 30px;
 }
-.style4 {color: #FFFF00; font-weight: bold; }
-.style6 {
-	font-size: 24px;
-	color: #FFFF00;
-	font-weight: bold;
+
+.result-box{
+    margin-top:30px;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    font-size:22px;
+    font-weight:600;
 }
-        </style>
 
-	<body>
-	<div class="container-fluid">
-		<div class="container">
+.fake{
+    background:#ff4d4d;
+    color:white;
+}
 
-			<div class="row">
-				<div class="col-md-5">
+.real{
+    background:#28a745;
+    color:white;
+}
 
-                   <form role="form" method="POST" >
-						{% csrf_token %}
-						<fieldset>
-							<p class="text-uppercase pull-center style1">DETECTION OF PRODUCT REVIEW TYPE !!! </p>
-                            <hr>
+</style>
 
-                                {% csrf_token %}
-                                <table width="568" align="center">
-                                  <tr>
-                                    <td width="287" height="44" bgcolor="#FF0000"><div align="center"><span class="style4 style2">Enter Product Review Here </span></div></td>
-                                    <td width="269"><textarea name="keyword" cols="40" rows="10"></textarea></td>
-                                  </tr>
-  <td><p>&nbsp; </p>
-          <p>
-            <input name="submit" type="submit" class="style1" value="Predict">
-        </p></td>
-  </tr>
-                                </table>
-						 </fieldset>
-				  </form>
+<div class="container">
 
+<div class="row justify-content-center">
 
- 					<form role="form" method="POST" >
-						{% csrf_token %}
-						<fieldset>
+<div class="col-md-8">
 
-                            <hr>
-                            <div>
-                              <table border="0" align="center" >
-                                    <tr><td width="246" bgcolor="#FF0000"><div align="center"><span class="style6">Product Review Type</span> </div></td>
+<div class="card shadow-lg p-4">
 
+<h3 class="page-title">
+Detect Product Review Type
+</h3>
 
+<form method="POST">
+{% csrf_token %}
 
-                                        <td bgcolor="#FFFFFF" style="color:red; font-size:20px; font-family:fantasy" ><div align="center">{{objs}}</div></td></tr>
-                      </table>
+<div class="mb-3">
 
+<label class="form-label fw-bold">
+Enter Product Review
+</label>
 
+<textarea 
+class="form-control review-box" 
+name="keyword" 
+placeholder="Type the product review here..."
+required>
+</textarea>
 
-                            </div>
+</div>
 
+<div class="text-center">
 
+<button type="submit" class="btn btn-primary predict-btn">
+Predict Review
+</button>
 
+</div>
 
-						</fieldset>
-					</form>
-				</div>
+</form>
 
-				<div class="col-md-2">
-					<!-------null------>
-				</div>
-            </div>
-        </div>
-    </div>
+{% if objs %}
+
+<div class="result-box mt-4 
+{% if objs == 'Fake Review' or objs == 'Fraud Review' %}
+fake
+{% else %}
+real
+{% endif %}
+">
+
+Prediction Result : {{objs}}
+
+{% if used_heuristic %}
+<small class="d-block mt-2 text-muted">(Detected by keyword heuristic)</small>
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 {% endblock %}
-    <tr>

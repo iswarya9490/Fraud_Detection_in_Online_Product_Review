@@ -27,6 +27,7 @@ urlpatterns = [
     path('Register1/', remoteuser.Register1, name="Register1"),
     path('Detect_Product_Review_Type/', remoteuser.Detect_Product_Review_Type, name="Detect_Product_Review_Type"),
     path('ViewYourProfile/', remoteuser.ViewYourProfile, name="ViewYourProfile"),
+    path('logout/', remoteuser.logout, name="logout"),
     path('serviceproviderlogin/', serviceprovider.serviceproviderlogin, name="serviceproviderlogin"),
     path('View_Remote_Users/', serviceprovider.View_Remote_Users, name="View_Remote_Users"),
     path('charts/<str:chart_type>/', serviceprovider.charts, name="charts"),

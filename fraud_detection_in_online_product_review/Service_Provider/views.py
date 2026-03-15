@@ -3,6 +3,7 @@ from django.db.models import  Count, Avg
 from django.shortcuts import render, redirect
 from django.db.models import Count
 from django.db.models import Q
+from django.contrib import messages
 import datetime
 import xlwt
 from django.http import HttpResponse
@@ -29,10 +30,19 @@ from Remote_User.models import ClientRegister_Model,fraud_prediction,detection_r
 
 def serviceproviderlogin(request):
     if request.method  == "POST":
-        admin = request.POST.get('username')
-        password = request.POST.get('password')
-        if admin == "Admin" and password =="Admin":
+        admin = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '').strip()
+
+        if not admin or not password:
+            messages.error(request, "Username and password are required.")
+            return render(request,'SProvider/serviceproviderlogin.html')
+
+        if admin == "Admin" and password == "Admin":
+            request.session['serviceprovider'] = True
+            messages.success(request, "Logged in as service provider.")
             return redirect('View_Remote_Users')
+
+        messages.error(request, "Invalid service provider credentials.")
 
     return render(request,'SProvider/serviceproviderlogin.html')
 

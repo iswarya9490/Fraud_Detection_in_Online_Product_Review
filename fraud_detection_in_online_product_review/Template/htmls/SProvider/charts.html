@@ -2,101 +2,131 @@
 {% block researchblock %}
 
 <style>
-    body{
-	background-color: #FFFFFF;
-    }
-    .menu table{
-        width:100%;
-        text-align:center;
 
-    }
+.dashboard-title{
+    text-align:center;
+    font-weight:600;
+    margin-bottom:30px;
+}
 
-    .menu table td:hover{
-         background:rgb(0,0,0);
-    }
+.chart-card{
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
 
-     .menu table td{
-          background: #584b4f;
-     }
+.sidebar{
+    background:#f8f9fa;
+    border-radius:12px;
+    padding:20px;
+    height:100%;
+}
 
-     .menu table,.menu table th,.menu table td {
-          border: ;
-          border-collapse: collapse;
-     }
+.sidebar a{
+    display:block;
+    padding:12px;
+    margin-bottom:10px;
+    text-decoration:none;
+    background:#584b4f;
+    color:white;
+    border-radius:8px;
+    text-align:center;
+    font-weight:500;
+}
 
-     .menu table th,.menu table  td {
-          padding: 15px;
-     }
-     .topic h1{
-           color:white;
-           padding:2px;
-           text-align:center;
-           border-style:none;
-           height:100px;
-           width:1330px;
-           float:left;
-     }
-     #chartContainer{
-            width: 1180px;
-            margin-left: 250px;
-            margin-top: -354px;
-            position: fixed;
-     }
-     .sidemenu{
-     margin-top: 118px;
-     }
+.sidebar a:hover{
+    background:#000;
+}
+
 </style>
 
 
-<script >
+<div class="container py-5">
+
+<h3 class="dashboard-title">
+Fraud Review Analytics
+</h3>
+
+<div class="row">
+
+<!-- Sidebar -->
+<div class="col-md-3">
+
+<div class="sidebar">
+
+<h5 class="text-center mb-3">Chart Type</h5>
+
+<a href="{% url 'charts' 'pie' %}">Pie Chart</a>
+
+<a href="{% url 'charts' 'line' %}">Line Chart</a>
+
+<a href="{% url 'charts' 'spline' %}">Spline Chart</a>
+
+</div>
+
+</div>
+
+
+<!-- Chart Area -->
+<div class="col-md-9">
+
+<div class="chart-card">
+
+<div id="chartContainer" style="height:400px;width:100%;"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
 window.onload = function() {
 
 var chart = new CanvasJS.Chart("chartContainer", {
-	animationEnabled: true,
-	title: {
-		text: ""
-	},
-	data: [{
-	{% if chart_type == "line" %}
-		type: "line",
-	{% elif chart_type == "pie" %}
-		type: "pie",
-	{% elif chart_type == "spline" %}
-		type: "spline",
-	{% endif %}
-		startAngle: 240,
-		yValueFormatString: "##0.00\"%\"",
-		indexLabel: "{label} {y}",
-		dataPoints: [
-		{% for o in form %}
-			{y: {{o.dcount}}, label: "{{o.names}}"},
-		{% endfor %}
-		]
-	}]
+
+animationEnabled: true,
+
+data: [{
+
+{% if chart_type == "line" %}
+type: "line",
+{% elif chart_type == "pie" %}
+type: "pie",
+{% elif chart_type == "spline" %}
+type: "spline",
+{% endif %}
+
+startAngle: 240,
+
+yValueFormatString: "##0.00\"%\"",
+
+indexLabel: "{label} {y}",
+
+dataPoints: [
+
+{% for o in form %}
+
+{y: {{o.dcount}}, label: "{{o.names}}"},
+
+{% endfor %}
+
+]
+
+}]
+
 });
+
 chart.render();
 
 }
 
 </script>
-<body>
-<br>
-<div class="topic">
 
-
-
-<div class="sidemenu">
-    <h3 style="color:black;margin-left:60px;margin-top:80px"><a href="{% url 'charts' 'pie' %}" >PIE CHAERT<br>
-        <br>
-        <br>
-        <br>
-      <br>
-     </a><a href="{% url 'charts' 'line' %}">LINE CHART</a></h3>
-    <h3 style="color:white;margin-left:60px;margin-top:100px;"><a href="{% url 'charts' 'spline' %}"></a></h3>
-</div>
-<div id="chartContainer" class="graph"></div>
 <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
-</div>
 
-</body>
 {% endblock %}

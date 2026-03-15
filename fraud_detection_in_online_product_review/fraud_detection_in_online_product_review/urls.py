@@ -13,28 +13,28 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.conf.urls import url
 from django.contrib import admin
+from django.urls import path, re_path
 from Remote_User import views as remoteuser
-from fraud_detection_in_online_product_review  import settings
+from fraud_detection_in_online_product_review import settings
 from Service_Provider import views as serviceprovider
 from django.conf.urls.static import static
 
 
 urlpatterns = [
-    url('admin/', admin.site.urls),
-    url(r'^$', remoteuser.login, name="login"),
-    url(r'^Register1/$', remoteuser.Register1, name="Register1"),
-    url(r'^Detect_Product_Review_Type/$', remoteuser.Detect_Product_Review_Type, name="Detect_Product_Review_Type"),
-    url(r'^ViewYourProfile/$', remoteuser.ViewYourProfile, name="ViewYourProfile"),
-    url(r'^serviceproviderlogin/$',serviceprovider.serviceproviderlogin, name="serviceproviderlogin"),
-    url(r'View_Remote_Users/$',serviceprovider.View_Remote_Users,name="View_Remote_Users"),
-    url(r'^charts/(?P<chart_type>\w+)', serviceprovider.charts,name="charts"),
-    url(r'^charts1/(?P<chart_type>\w+)', serviceprovider.charts1, name="charts1"),
-    url(r'^likeschart/(?P<like_chart>\w+)', serviceprovider.likeschart, name="likeschart"),
-    url(r'^Find_Detection_Product_Review_Type_Ratio/$', serviceprovider.Find_Detection_Product_Review_Type_Ratio, name="Find_Detection_Product_Review_Type_Ratio"),
-    url(r'^Train_Test_DataSets/$', serviceprovider.Train_Test_DataSets, name="Train_Test_DataSets"),
-    url(r'^View_Detection_Product_Review_Type/$', serviceprovider.View_Detection_Product_Review_Type, name="View_Detection_Product_Review_Type"),
-    url(r'^Download_Trained_DataSets/$', serviceprovider.Download_Trained_DataSets, name="Download_Trained_DataSets"),
+    path('admin/', admin.site.urls),
+    path('', remoteuser.login, name="login"),
+    path('Register1/', remoteuser.Register1, name="Register1"),
+    path('Detect_Product_Review_Type/', remoteuser.Detect_Product_Review_Type, name="Detect_Product_Review_Type"),
+    path('ViewYourProfile/', remoteuser.ViewYourProfile, name="ViewYourProfile"),
+    path('serviceproviderlogin/', serviceprovider.serviceproviderlogin, name="serviceproviderlogin"),
+    path('View_Remote_Users/', serviceprovider.View_Remote_Users, name="View_Remote_Users"),
+    path('charts/<str:chart_type>/', serviceprovider.charts, name="charts"),
+    path('charts1/<str:chart_type>/', serviceprovider.charts1, name="charts1"),
+    path('likeschart/<str:like_chart>/', serviceprovider.likeschart, name="likeschart"),
+    path('Find_Detection_Product_Review_Type_Ratio/', serviceprovider.Find_Detection_Product_Review_Type_Ratio, name="Find_Detection_Product_Review_Type_Ratio"),
+    path('Train_Test_DataSets/', serviceprovider.Train_Test_DataSets, name="Train_Test_DataSets"),
+    path('View_Detection_Product_Review_Type/', serviceprovider.View_Detection_Product_Review_Type, name="View_Detection_Product_Review_Type"),
+    path('Download_Trained_DataSets/', serviceprovider.Download_Trained_DataSets, name="Download_Trained_DataSets"),
 
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
